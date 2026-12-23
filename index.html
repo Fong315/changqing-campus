@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
+<title>漫游长清 · 校园寻路版 · 山东劳动职业技术学院</title>
+<link rel="icon" href="data:,">
+<meta name="theme-color" content="#132d2e"><meta name="description" content="山东劳动职业技术学院长清校区 3D 寻路小游戏。选好角色，从西大门出发！">
+  <script type="module" crossorigin src="./assets/index-DMxKnir_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-lETgU_nq.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+<section id="welcome">
+ <form id="admission" autocomplete="off">
+  <div class="kicker"><i></i> 山东劳动职业技术学院 <span>长清校区</span></div>
+  <div class="mast">漫游长清</div>
+  <div class="choices" role="group" aria-label="选择角色">
+   <button type="button" id="male" aria-pressed="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="15" r="6.5"/><path d="M14 10 21 3M14 3h7v7"/></svg>男生</button>
+   <button type="button" id="female" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6.5"/><path d="M12 16v6m-3-3h6"/></svg>女生</button>
+  </div>
+  <div class="choices roles" role="group" aria-label="选择身份">
+   <button type="button" id="student" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M2 9 12 4l10 5-10 5zM6 11v6q6 4 12 0v-6M22 9v7"/></svg>学生</button>
+   <button type="button" id="teacher" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v5m-4 0h8M7 12l3-3 3 2 4-4"/></svg>教师</button>
+  </div>
+  <div class="identity"><input id="nickname" type="text" aria-label="你的名字" placeholder="给自己取个名字" maxlength="12" spellcheck="false" required>
+   <button id="shuffle" type="button" aria-label="随机名字" title="随机名字"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 7.5h.01M16.5 7.5h.01M12 12h.01M7.5 16.5h.01M16.5 16.5h.01" stroke-width="2.8"/></svg></button>
+  </div>
+  <div class="startRow"><button id="enter" type="submit">开始挑战<svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+  <button id="explore" type="submit">自由探索</button></div>
+ </form>
+ <button id="rotate" type="button" title="转身" aria-label="角色转身"><svg viewBox="0 0 24 24"><path d="M8 17c-3-.8-5-2.3-5-4 0-2.8 4-5 9-5s9 2.2 9 5c0 2.4-3 4.3-7 4.8M17 14l-3.5 4 4.5 3"/></svg></button>
+ <button id="cancelEdit" type="button" hidden aria-label="返回">×</button>
+</section>
+<main id="hud" hidden>
+<div id="nameTag" hidden></div>
+<button id="quest" hidden aria-label="查看任务地图">
+ <span id="bearing"><svg viewBox="0 0 24 24"><path d="M12 2 21 21 12 17 3 21Z"/></svg></span>
+ <span class="task"><strong id="question"></strong><span><b id="goal"></b><em id="distance"></em></span></span>
+ <span class="clock"><small>倒计时</small><b id="left"></b></span><span class="clock taken"><small>用时</small><b id="elapsed"></b></span>
+</button><div id="targetPin" hidden></div>
+<header><div id="brand"><span class="mark"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 11l14-7 14 7-14 7zM4 16l14 7 14-7M4 21l14 7 14-7M4 26l14 7 14-7M18 18v14"/></svg></span><div><h1>漫游长清</h1><small>山东劳动职业技术学院 · 长清校区</small></div></div>
+<nav>
+<button id="camera" title="第一人称 G" aria-label="第一人称"><svg viewBox="0 0 24 24"><path d="M3 8V4h5m8 0h5v4M3 16v4h5m8 0h5v-4M6.5 18q.5-4.5 5.5-4.5t5.5 4.5"/><circle cx="12" cy="9" r="3"/></svg></button>
+<button id="fly" title="飞行 F" aria-label="飞行"><svg viewBox="0 0 24 24"><path d="m3 10 18-7-7 18-3-8zM11 13 21 3"/></svg><span>飞行</span></button>
+<button id="time" title="日落 / 白天 T" aria-label="切换时段"><svg viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0M12 3v4M3 8l2.5 2.5M21 8l-2.5 2.5M2 13h1m18 0h1"/></svg></button>
+<button id="photo" title="保存照片 P" aria-label="保存照片"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg></button>
+<button id="audio" title="脚步与环境音 V" aria-label="脚步与环境音"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M16 8q4 4 0 8m3-11q6 7 0 14"/></svg></button>
+<button id="help" title="操作 H" aria-label="操作"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2c-1 .8-2 1-2 2.8M12 17h.01"/></svg></button>
+</nav></header>
+<button id="radar" title="校园地图 M" aria-label="校园地图"><canvas id="mini" width="360" height="360"></canvas><b>北</b><span>M</span></button>
+<div id="location"><strong></strong><small id="count"></small></div>
+<div id="tips"><kbd>W A S D</kbd> 移动　拖动环顾　<kbd>Shift</kbd> 快跑　<kbd>G</kbd> 视角　<kbd>M</kbd> 地图</div>
+<div id="toast"></div>
+<button id="jump" aria-label="跳跃"><svg viewBox="0 0 24 24"><path d="M12 18V4m-7 7 7-7 7 7M5 21h14"/></svg></button>
+<div id="touchTip">推满快跑　·　滑动环顾</div>
+<div id="pad"><i></i></div><div id="lift"><button id="up">↑</button><button id="down">↓</button></div>
+</main>
+<dialog id="map"><div class="title"><h2>长清校区</h2><select id="place" aria-label="按楼名导航"><option value="">地点直达</option></select><button class="close" aria-label="关闭">×</button></div><div id="atlas"><canvas width="1550" height="1210"></canvas></div><div id="goalLegend" hidden></div><div class="legend"><span>●　已到访</span><span>○　未到访</span><span>▲　你的位置</span></div></dialog>
+<dialog id="guide"><div class="title"><h2>自由探索</h2><button class="close" aria-label="关闭">×</button></div>
+<div id="raceHint" hidden>跑到目标楼入口即可完成挑战。查看地图时暂停计时。</div><div id="keys"><div>第一人称 · 跟随视角<span>G</span></div><div>移动 · 快跑<span>WASD　Shift</span></div><div>环顾 · 锁定视角<span>拖动　单击画面</span></div><div>退出锁定 · 关闭<span>Esc</span></div><div class="freeKey">跳跃 · 飞行开关<span>空格　F</span></div><div class="freeKey">飞行升降<span>空格　C</span></div><div>打开地图 · 回到起点<span>M　R</span></div><div>拍照 · 日落 · 声音<span>P　T　V</span></div><div>隐藏界面 · 帮助<span>Tab　H</span></div></div>
+<div class="touchInfo">左侧摇杆推满快跑，右侧滑动环顾。点人像切换视角，点小地图找楼。</div>
+<button id="edit">更换角色</button><button id="home">回到西大门</button><button id="changeMode">开始寻路挑战</button></dialog>
+<dialog id="result" aria-labelledby="outcome">
+ <div class="flag"><svg viewBox="0 0 32 32"><path d="M8 28V5m0 2c7-5 9 5 17 0v12c-8 5-10-5-17 0"/></svg></div>
+ <h2 id="outcome"></h2><div id="summary"></div>
+ <div id="score"></div><div id="record"></div>
+ <div class="startRow"><button id="again">换个目标</button><button id="retry">再试一次</button></div>
+ <button id="roam">继续自由探索</button>
+</dialog>
+<div id="loader"><div>漫游长清</div><span>山东劳动职业技术学院</span><progress id="progress" value="0" max="10"></progress></div></body></html>
