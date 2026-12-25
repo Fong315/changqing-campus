@@ -9,8 +9,8 @@
 <meta property="og:url" content="https://101.201.109.220/changqing/">
 <meta property="og:image" content="https://101.201.109.220/changqing/share-26.jpg">
 <meta name="twitter:card" content="summary_large_image">
-  <script type="module" crossorigin src="./assets/index-BP3YBrqI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BVv1sgV7.css">
+  <script type="module" crossorigin src="./assets/index-DOWDb9d4.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CpM0TRni.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -29,6 +29,7 @@
   <div class="identity"><input id="nickname" type="text" aria-label="你的名字" placeholder="给自己取个名字" maxlength="12" spellcheck="false" required>
    <button id="shuffle" type="button" aria-label="随机名字" title="随机名字"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.5 7.5h.01M16.5 7.5h.01M12 12h.01M7.5 16.5h.01M16.5 16.5h.01" stroke-width="2.8"/></svg></button>
   </div>
+  <label id="network" hidden><input type="checkbox" checked id="joinLive">多人同场 · 其他玩家可见昵称和游戏内位置</label>
   <div class="startRow"><button id="enter" type="submit">开始挑战<svg viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
   <button id="explore" type="submit">自由探索</button></div>
  </form>
@@ -37,6 +38,7 @@
  <button id="cancelEdit" type="button" hidden aria-label="返回">×</button>
 </section>
 <main id="hud" hidden>
+<div id="visitors" aria-hidden="true"></div><button id="online" title="在校园地图查看在线玩家" hidden></button>
 <div id="nameTag" hidden></div>
 <button id="quest" hidden aria-label="查看任务地图">
  <span id="bearing"><svg viewBox="0 0 24 24"><path d="M12 2 21 21 12 17 3 21Z"/></svg></span>
@@ -61,7 +63,7 @@
 <div id="touchTip">推满快跑　·　连点二段跳</div>
 <div id="pad"><i></i></div><div id="lift"><button id="up">↑</button><button id="down">↓</button></div>
 </main>
-<dialog id="map"><div class="title"><h2>长清校区</h2><select id="place" aria-label="按楼名导航"><option value="">地点直达</option></select><button class="close" aria-label="关闭">×</button></div><div id="atlas"><canvas width="1550" height="1210"></canvas></div><div id="goalLegend" hidden></div><div class="legend"><span>●　已到访</span><span>○　未到访</span><span>▲　你的位置</span></div></dialog>
+<dialog id="map"><div class="title"><h2>长清校区</h2><select id="place" aria-label="按楼名导航"><option value="">地点直达</option></select><button class="close" aria-label="关闭">×</button></div><div id="atlas"><canvas width="1550" height="1210"></canvas><div id="peoplePins"></div></div><div id="peopleList" hidden></div><div id="goalLegend" hidden></div><div class="legend"><span>●　已到访</span><span>○　未到访</span><span>▲　你的位置</span></div></dialog>
 <dialog id="guide"><div class="title"><h2>自由探索</h2><button class="close" aria-label="关闭">×</button></div>
 <div id="raceHint" hidden>跑到目标楼入口即可完成挑战。查看地图时暂停计时。</div><div id="keys"><div>第一人称 · 跟随视角<span>G</span></div><div>移动 · 快跑<span>WASD　Shift</span></div><div>环顾 · 锁定视角<span>拖动　单击画面</span></div><div>退出锁定 · 关闭<span>Esc</span></div><div>跳跃 · 二段跳<span>空格 · 空中再按</span></div><div class="freeKey">飞行开关<span>F</span></div><div class="freeKey">飞行升降<span>空格　C</span></div><div>打开地图 · 回到起点<span>M　R</span></div><div>拍照 · 日落 · 声音<span>P　T　V</span></div><div>隐藏界面 · 帮助<span>Tab　H</span></div></div>
 <div class="touchInfo">推满摇杆快跑，滑动环顾。点「跳」起跳，空中再点一次跳得更高。</div>
